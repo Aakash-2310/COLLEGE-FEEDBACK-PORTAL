@@ -26,5 +26,4 @@ STAFF_EMAIL=yourstaffemail@gmail.com STAFF_PASS=yourpassword STAFF_PASSWORD=admi
 node backend/server.js
 5. Open `frontend/login.html` in browser
 
-## 📁 Folder Structure
-See `college-feedback-portal/` for full modular breakdown.
+
