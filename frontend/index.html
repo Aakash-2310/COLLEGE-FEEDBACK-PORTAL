@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Feedback Portal</title>
+    <style>
+        :root {
+            --color-white: rgba(255, 255, 255, 1);
+            --color-black: rgba(0, 0, 0, 1);
+            --color-cream-50: rgba(252, 252, 249, 1);
+            --color-cream-100: rgba(255, 255, 253, 1);
+            --color-gray-200: rgba(245, 245, 245, 1);
+            --color-gray-300: rgba(167, 169, 169, 1);
+            --color-slate-500: rgba(98, 108, 113, 1);
+            --color-teal-500: rgba(33, 128, 141, 1);
+            --color-teal-600: rgba(29, 116, 128, 1);
+            --color-teal-700: rgba(26, 104, 115, 1);
+            --color-red-500: rgba(192, 21, 47, 1);
+            --color-orange-500: rgba(168, 75, 47, 1);
+            --color-brown-600-rgb: 94, 82, 64;
+            --color-primary: var(--color-teal-500);
+            --color-primary-hover: var(--color-teal-600);
+            --color-border: rgba(var(--color-brown-600-rgb), 0.2);
+            --color-card-border: rgba(var(--color-brown-600-rgb), 0.12);
+            --font-family-base: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            --space-8: 8px;
+            --space-12: 12px;
+            --space-16: 16px;
+            --space-20: 20px;
+            --space-24: 24px;
+            --space-32: 32px;
+            --radius-base: 8px;
+            --radius-lg: 12px;
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.04);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: var(--font-family-base);
+            background: linear-gradient(135deg, #9100f9 0%, #c90808 100%);
+            min-height: 100vh;
+            color: #13343b;
+            line-height: 1.5;
+        }
+        
+        .top-navbar {
+            background: rgb(0, 0, 0);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            padding: 12px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .navbar-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        
+        .college-logo {
+    width: 160px;              /* Adjust width based on logo proportions */
+    height: auto;              /* Maintain aspect ratio */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.college-logo img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    border-radius: 6px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+
+        
+        .college-name {
+    display: block;             /* Ensures it behaves like a block element */
+    text-align: center;         /* Centers the text */
+    margin-top: 12px;           /* Pushes it down slightly */
+    font-size: 20px;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+        
+        .navbar-tabs {
+            display: flex;
+            gap: 8px;
+            margin-left: auto;
+            margin-right: 20px;
+        }
+        
+        .nav-tab {
+            padding: 10px 20px;
+            background: #f5f5f5;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        
+        .nav-tab:hover {
+            background: #e0e0e0;
+        }
+        
+        .nav-tab.active {
+            background: var(--color-primary);
+            color: white;
+        }
+        
+        .logout-btn-nav {
+            padding: 10px 24px;
+            background: #f44336;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        
+        .logout-btn-nav:hover {
+            background: #d32f2f;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: var(--space-20);
+        }
+        
+        .card {
+            background: rgb(0, 0, 0);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            padding: var(--space-32);
+            margin: var(--space-20) auto;
+            max-width: 600px;
+            border: 1px solid var(--color-card-border);
+        }
+        
+        .card-wide {
+            max-width: 1000px;
+        }
+        
+        .header h1 {
+            font-size: 30px;
+            margin-bottom: var(--space-12);
+        }
+        
+        .header p {
+            color: var(--color-slate-500);
+        }
+        
+        .welcome-section {
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-teal-700) 100%);
+            color: white;
+            padding: 32px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+        
+        .welcome-section h2 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+        
+        .dashboard-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--space-16);
+            margin: var(--space-24) 0;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #f5f5f5 0%, #e0e0e0 100%);
+            padding: var(--space-24);
+            border-radius: var(--radius-base);
+            text-align: center;
+            border: 2px solid var(--color-border);
+        }
+        
+        .stat-card.positive {
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            border-color: #4caf50;
+        }
+        
+        .stat-card.negative {
+            background: linear-gradient(135deg, #ffebee 0%, #ffcdd2 100%);
+            border-color: #f44336;
+        }
+        
+        .stat-number {
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--color-primary);
+            margin-bottom: var(--space-8);
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            color: #626c71;
+            font-weight: 500;
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: var(--radius-base);
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        
+        .btn-full {
+            width: 100%;
+            background: var(--color-primary);
+            color: white;
+            margin-top: 10px;
+        }
+        
+        .btn-full:hover {
+            background: var(--color-primary-hover);
+        }
+        
+        .btn-secondary {
+            background: #f5f5f5;
+            color: #13343b;
+        }
+        
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+        
+        .role-selection {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--space-20);
+            margin-top: var(--space-24);
+        }
+        
+        .role-card {
+            padding: var(--space-32);
+            border: 2px solid var(--color-border);
+            border-radius: var(--radius-lg);
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .role-card:hover {
+            border-color: var(--color-primary);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 16px rgb(255, 255, 255);
+        }
+        
+        .role-icon {
+            font-size: 48px;
+            margin-bottom: var(--space-16);
+        }
+        
+        .role-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: var(--space-8);
+        }
+        
+        .role-description {
+            font-size: 14px;
+            color: #ffffff;
+        }
+        
+        .form-group {
+            margin-bottom: var(--space-20);
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: var(--space-8);
+            font-weight: 500;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-base);
+            font-family: var(--font-family-base);
+            font-size: 14px;
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        .error-message {
+            background: #ffebee;
+            color: var(--color-red-500);
+            padding: 12px;
+            border-radius: var(--radius-base);
+            margin-bottom: var(--space-16);
+        }
+        
+        .success-message {
+            background: #e8f5e9;
+            color: #2e7d32;
+            padding: 12px;
+            border-radius: var(--radius-base);
+            margin-bottom: var(--space-16);
+        }
+        
+        .feedback-item {
+            background: #f9f9f9;
+            padding: var(--space-20);
+            border-radius: var(--radius-base);
+            margin-bottom: var(--space-16);
+            border-left: 4px solid var(--color-primary);
+        }
+        
+        .feedback-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: var(--space-12);
+            flex-wrap: wrap;
+        }
+        
+        .feedback-type-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            background: var(--color-primary);
+            color: white;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 500;
+            margin-right: 8px;
+        }
+        
+        .rating-container {
+            margin-bottom: var(--space-20);
+        }
+        
+        .rating-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--color-primary);
+            text-align: center;
+            margin: var(--space-8) 0;
+        }
+        
+        .rating-slider {
+            width: 100%;
+            cursor: pointer;
+        }
+        
+        .back-btn {
+            margin-bottom: var(--space-16);
+        }
+        
+        .feedback-list {
+            max-height: 800px;
+            overflow-y: auto;
+        }
+        
+        .my-feedback-section {
+            margin-top: 32px;
+            padding: 24px;
+            background: #f9f9f9;
+            border-radius: 12px;
+            border: 1px solid #e0e0e0;
+        }
+        
+        .my-feedback-section h3 {
+            margin-bottom: 16px;
+            color: #ffffff;
+            font-size: 18px;
+        }
+        
+        .sentiment-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 500;
+            margin-left: 8px;
+        }
+        
+        .sentiment-positive {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+        
+        .sentiment-negative {
+            background: #ffebee;
+            color: #c62828;
+        }
+        
+        .sentiment-neutral {
+            background: #fff3e0;
+            color: #e65100;
+        }
+        
+        .header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Login Page -->
+    <div id="loginPage" class="container">
+        <div class="card">
+            <div class="header" style="text-align: center;">
+  <div class="college-logo">
+    <img src="image/college-logo.png" alt="Easwari Engineering College Logo">
+  </div>
+  <span class="college-name">Easwari Engineering College</span>
+  <p>Select your role to continue</p>
+</div>
+
+            
+            <div class="role-selection">
+                <div class="role-card" onclick="selectRole('student')">
+                    <div class="role-icon">👨‍🎓</div>
+                    <div class="role-title">Student</div>
+                    <div class="role-description">Submit feedback about classroom & events</div>
+                </div>
+                
+                <div class="role-card" onclick="selectRole('admin')">
+                    <div class="role-icon">👩‍🏫</div>
+                    <div class="role-title">Admin</div>
+                    <div class="role-description">View feedback dashboard & reports</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Student Login Page -->
+    <div id="studentLoginPage" class="container hidden">
+        <div class="card">
+            <button class="btn btn-secondary back-btn" onclick="showPage('loginPage')">← Back</button>
+            
+            <div class="header" style="text-align: center;">
+  <div class="college-logo">
+    <img src="image/college-logo.png" alt="Easwari Engineering College Logo">
+  </div>
+  <span class="college-name">Easwari Engineering College</span>
+  <p>Enter your Student ID and password</p>
+</div>
+
+            
+            <div id="studentLoginError" class="error-message hidden"></div>
+            
+            <div class="form-group">
+                <label>Student ID</label>
+                <input type="text" id="studentIdLogin" placeholder="Enter your Student ID" />
+            </div>
+            
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="studentPassword" placeholder="Enter your password" />
+            </div>
+            
+            <button class="btn btn-full" onclick="validateStudent()">Access Feedback Form</button>
+            
+            <div style="text-align: center; margin-top: 20px;">
+                <p style="color: #626c71; margin-bottom: 10px;">Don't have an account?</p>
+                <button class="btn btn-secondary" style="width: 100%;" onclick="showPage('studentRegisterPage')">📝 Register Here</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Student Registration Page -->
+    <div id="studentRegisterPage" class="container hidden">
+        <div class="card">
+            <button class="btn btn-secondary back-btn" onclick="showPage('studentLoginPage')">← Back</button>
+            
+            <div class="header">
+                <h1>📝 Student Registration</h1>
+                <p>Create your account</p>
+            </div>
+            
+            <div id="studentRegisterError" class="error-message hidden"></div>
+            <div id="studentRegisterSuccess" class="success-message hidden">✅ Registration successful! Redirecting to login...</div>
+            
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" id="registerName" placeholder="Enter your name" />
+            </div>
+            
+            <div class="form-group">
+                <label>Student ID</label>
+                <input type="text" id="registerStudentId" placeholder="Enter your student ID" />
+            </div>
+            
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="registerPassword" placeholder="Create password (min 6 characters)" />
+            </div>
+            
+            <div class="form-group">
+                <label>Confirm Password</label>
+                <input type="password" id="confirmPassword" placeholder="Confirm password" />
+            </div>
+            
+            <button class="btn btn-full" onclick="registerStudent()">🎓 Create Account</button>
+        </div>
+    </div>
+    
+    <!-- Admin Login Page -->
+    <div id="adminLoginPage" class="container hidden">
+        <div class="card">
+            <button class="btn btn-secondary back-btn" onclick="showPage('loginPage')">← Back</button>
+            
+            <div class="header" style="text-align: center;">
+  <div class="college-logo">
+    <img src="image/college-logo.png" alt="Easwari Engineering College Logo">
+  </div>
+  <span class="college-name">Easwari Engineering College</span>
+  <p>Enter admin password</p>
+</div>
+
+            
+            <div id="adminLoginError" class="error-message hidden"></div>
+            
+            <div class="form-group">
+                <label>Admin Password</label>
+                <input type="password" id="adminPassword" placeholder="Enter admin password" />
+            </div>
+            
+            <button class="btn btn-full" onclick="validateAdmin()">Access Dashboard</button>
+        </div>
+    </div>
+    
+    <!-- Student Feedback Form Page -->
+    <div id="feedbackFormPage" class="hidden">
+        <div class="top-navbar">
+            <div class="navbar-left">
+                <div class="college-logo">
+                    <img src="image/college-logo.png" alt="Easwari Engineering College Logo">
+                </div>
+            </div>
+            <button class="logout-btn-nav" onclick="logoutStudent()">🚪 Logout</button>
+        </div>
+        
+        <div class="container">
+            <div class="card card-wide">
+                <div class="header">
+                    <h1>📝 Student Feedback Form</h1>
+                    <p>Welcome, <span id="loggedInStudentName"></span>!</p>
+                </div>
+                
+                <div id="feedbackSuccess" class="success-message hidden">✅ Thank you! Your feedback submitted successfully.</div>
+                
+                <form id="feedbackForm" onsubmit="submitFeedback(event)">
+                    <div class="form-group">
+                        <label>Name</label>
+                        <input type="text" id="studentName" readonly />
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="studentEmail" required />
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Feedback Type</label>
+                        <select id="feedbackType" onchange="updateFeedbackOptions()" required>
+                            <option value="">Select feedback type</option>
+                            <option value="classroom">Classroom Feedback</option>
+                            <option value="event">Event Feedback</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group" id="categoryGroup" style="display: none;">
+                        <label id="categoryLabel">Category</label>
+                        <select id="category" required>
+                            <option value="">Select category</option>
+                        </select>
+                    </div>
+                    
+                    <div class="rating-container">
+                        <label>Rating (1-10)</label>
+                        <div class="rating-value" id="ratingValue">5</div>
+                        <input type="range" class="rating-slider" id="rating" min="1" max="10" value="5" oninput="updateRating()" />
+                        <div style="display: flex; justify-content: space-between; font-size: 12px; color: #626c71; margin-top: 5px;">
+                            <span>1 (Poor)</span>
+                            <span>10 (Excellent)</span>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Your Feedback</label>
+                        <textarea id="feedbackText" rows="5" placeholder="Share your detailed feedback..." required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-full">✅ Submit Feedback</button>
+                </form>
+                
+                <div class="my-feedback-section">
+                    <h3>📋 My Submitted Feedbacks</h3>
+                    <div id="myFeedbackList">
+                        <p style="text-align: center; color: #626c71;">No feedbacks submitted yet.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Admin Dashboard Page -->
+    <div id="dashboardPage" class="hidden">
+        <div class="top-navbar">
+            <div class="navbar-left">
+                <div class="college-logo">
+                    <img src="image/college-logo.png" alt="Easwari Engineering College Logo">
+                </div>
+            </div>
+            <div class="navbar-tabs">
+                <button class="nav-tab active" id="classroomTab" onclick="switchFeedbackView('classroom')">Classroom Feedback</button>
+                <button class="nav-tab" id="eventTab" onclick="switchFeedbackView('event')">Event Feedback</button>
+            </div>
+            <button class="logout-btn-nav" onclick="logoutAdmin()">🚪 Logout</button>
+        </div>
+        
+        <div class="container">
+            <div class="card card-wide">
+                <div class="welcome-section">
+                    <h2>👋 Welcome, Admin!</h2>
+                    <p>Manage and monitor all feedback submissions</p>
+                </div>
+                
+                <div class="dashboard-stats">
+                    <div class="stat-card">
+                        <div class="stat-number" id="classroomTotal">0</div>
+                        <div class="stat-label">Total Classroom Feedbacks</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="classroomUnchecked">0</div>
+                        <div class="stat-label">Unchecked Classroom</div>
+                    </div>
+                    <div class="stat-card positive">
+                        <div class="stat-number" id="classroomPositive">0%</div>
+                        <div class="stat-label">Positive Classroom</div>
+                    </div>
+                    <div class="stat-card negative">
+                        <div class="stat-number" id="classroomNegative">0%</div>
+                        <div class="stat-label">Negative Classroom</div>
+                    </div>
+                </div>
+                
+                <div class="dashboard-stats">
+                    <div class="stat-card">
+                        <div class="stat-number" id="eventTotal">0</div>
+                        <div class="stat-label">Total Event Feedbacks</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="eventUnchecked">0</div>
+                        <div class="stat-label">Unchecked Events</div>
+                    </div>
+                    <div class="stat-card positive">
+                        <div class="stat-number" id="eventPositive">0%</div>
+                        <div class="stat-label">Positive Events</div>
+                    </div>
+                    <div class="stat-card negative">
+                        <div class="stat-number" id="eventNegative">0%</div>
+                        <div class="stat-label">Negative Events</div>
+                    </div>
+                </div>
+                
+                <div style="margin: 24px 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+                    <h2 id="feedbackViewTitle">📚 Classroom Feedback</h2>
+                    <button class="btn btn-secondary" onclick="downloadCSV()">📥 Download CSV</button>
+                </div>
+                
+                <div class="feedback-list" id="feedbackList">
+                    <div style="padding: 32px; text-align: center; color: #626c71;">
+                        No feedback submitted yet.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global Variables
+        let feedbacks = [];
+        let currentStudentName = '';
+        let currentStudentId = '';
+        let currentFeedbackView = 'classroom';
+        
+        let studentCredentials = [
+            { name: "Aakash", student_id: "STU001", password: "123123" },
+            { name: "Deepak Ram V", student_id: "STU002", password: "456789" },
+            { name: "Alex", student_id: "STU003", password: "789789" },
+            { name: "Sarah Wilson", student_id: "STU004", password: "101101" }
+        ];
+        
+        const ADMIN_PASSWORD = "admin123";
+        
+        const feedbackCategories = {
+            classroom: ['Staff Teaching', 'Classroom Neatness', 'Facilities', 'Peer Discipline'],
+            event: ['Ideathon', 'Hackathon', 'Culturals', 'Seminar']
+        };
+        
+        const sentimentKeywords = {
+            positive: ['good', 'great', 'excellent', 'clean', 'friendly', 'helpful', 'nice', 'amazing', 'wonderful', 'perfect', 'best', 'love', 'outstanding', 'awesome'],
+            negative: ['bad', 'poor', 'dirty', 'rude', 'worst', 'terrible', 'awful', 'horrible', 'disappointing', 'unsatisfactory', 'hate', 'boring']
+        };
+        
+        // Show or hide pages
+        function showPage(pageId) {
+            const pages = ['loginPage', 'studentLoginPage', 'studentRegisterPage', 'adminLoginPage', 'feedbackFormPage', 'dashboardPage'];
+            pages.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.classList.add('hidden');
+            });
+            const page = document.getElementById(pageId);
+            if (page) page.classList.remove('hidden');
+        }
+        
+        // Select role
+        function selectRole(role) {
+            if (role === 'student') {
+                showPage('studentLoginPage');
+                document.getElementById('studentIdLogin').value = '';
+                document.getElementById('studentPassword').value = '';
+            } else if (role === 'admin') {
+                showPage('adminLoginPage');
+                document.getElementById('adminPassword').value = '';
+            }
+        }
+        
+        // Register student
+        function registerStudent() {
+            const name = document.getElementById('registerName').value.trim();
+            const studentId = document.getElementById('registerStudentId').value.trim();
+            const password = document.getElementById('registerPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            const errorEl = document.getElementById('studentRegisterError');
+            const successEl = document.getElementById('studentRegisterSuccess');
+            
+            errorEl.classList.add('hidden');
+            successEl.classList.add('hidden');
+            
+            if (!name || !studentId || !password) {
+                errorEl.textContent = '❌ Please fill all fields';
+                errorEl.classList.remove('hidden');
+                return;
+            }
+            
+            if (password.length < 6) {
+                errorEl.textContent = '❌ Password must be 6+ characters';
+                errorEl.classList.remove('hidden');
+                return;
+            }
+            
+            if (password !== confirmPassword) {
+                errorEl.textContent = '❌ Passwords do not match';
+                errorEl.classList.remove('hidden');
+                return;
+            }
+            
+            const exists = studentCredentials.find(s => s.student_id === studentId);
+            if (exists) {
+                errorEl.textContent = '❌ Student ID already registered';
+                errorEl.classList.remove('hidden');
+                return;
+            }
+            
+            studentCredentials.push({ name: name, student_id: studentId, password: password });
+            successEl.classList.remove('hidden');
+            
+            document.getElementById('registerName').value = '';
+            document.getElementById('registerStudentId').value = '';
+            document.getElementById('registerPassword').value = '';
+            document.getElementById('confirmPassword').value = '';
+            
+            setTimeout(() => showPage('studentLoginPage'), 2000);
+        }
+        
+        // Validate student login
+        function validateStudent() {
+            const studentId = document.getElementById('studentIdLogin').value.trim();
+            const password = document.getElementById('studentPassword').value;
+            const errorEl = document.getElementById('studentLoginError');
+            
+            errorEl.classList.add('hidden');
+            
+            const student = studentCredentials.find(s => s.student_id === studentId && s.password === password);
+            
+            if (student) {
+                currentStudentName = student.name;
+                currentStudentId = student.student_id;
+                document.getElementById('studentName').value = student.name;
+                document.getElementById('loggedInStudentName').textContent = student.name;
+                showPage('feedbackFormPage');
+                updateMyFeedbacks();
+            } else {
+                errorEl.textContent = '❌ Invalid Student ID or Password';
+                errorEl.classList.remove('hidden');
+            }
+        }
+        
+        // Validate admin login
+        function validateAdmin() {
+            const password = document.getElementById('adminPassword').value;
+            const errorEl = document.getElementById('adminLoginError');
+            
+            errorEl.classList.add('hidden');
+            
+            if (password === ADMIN_PASSWORD) {
+                showPage('dashboardPage');
+                updateDashboard();
+            } else {
+                errorEl.textContent = '❌ Invalid Admin Password';
+                errorEl.classList.remove('hidden');
+            }
+        }
+        
+        // Update feedback options
+        function updateFeedbackOptions() {
+            const type = document.getElementById('feedbackType').value;
+            const categoryGroup = document.getElementById('categoryGroup');
+            const categorySelect = document.getElementById('category');
+            const categoryLabel = document.getElementById('categoryLabel');
+            
+            if (type) {
+                categoryGroup.style.display = 'block';
+                categoryLabel.textContent = type === 'classroom' ? 'Classroom Category' : 'Event Name';
+                
+                categorySelect.innerHTML = '<option value="">Select category</option>';
+                feedbackCategories[type].forEach(cat => {
+                    const option = document.createElement('option');
+                    option.value = cat;
+                    option.textContent = cat;
+                    categorySelect.appendChild(option);
+                });
+            } else {
+                categoryGroup.style.display = 'none';
+            }
+        }
+        
+        // Update rating display
+        function updateRating() {
+            const rating = document.getElementById('rating').value;
+            document.getElementById('ratingValue').textContent = rating;
+        }
+        
+        // Analyze sentiment
+        function analyzeSentiment(text) {
+            const lowerText = text.toLowerCase();
+            let positiveCount = 0;
+            let negativeCount = 0;
+            
+            sentimentKeywords.positive.forEach(word => {
+                const regex = new RegExp('\\b' + word + '\\b', 'g');
+                const matches = lowerText.match(regex);
+                if (matches) positiveCount += matches.length;
+            });
+            
+            sentimentKeywords.negative.forEach(word => {
+                const regex = new RegExp('\\b' + word + '\\b', 'g');
+                const matches = lowerText.match(regex);
+                if (matches) negativeCount += matches.length;
+            });
+            
+            if (positiveCount > negativeCount) return 'positive';
+            if (negativeCount > positiveCount) return 'negative';
+            return 'neutral';
+        }
+        
+        // Submit feedback
+        function submitFeedback(event) {
+            event.preventDefault();
+            
+            const feedback = {
+                id: Date.now(),
+                studentName: document.getElementById('studentName').value,
+                studentId: currentStudentId,
+                email: document.getElementById('studentEmail').value,
+                type: document.getElementById('feedbackType').value,
+                category: document.getElementById('category').value,
+                rating: parseInt(document.getElementById('rating').value),
+                text: document.getElementById('feedbackText').value,
+                sentiment: analyzeSentiment(document.getElementById('feedbackText').value),
+                timestamp: new Date().toLocaleString(),
+                checked: false
+            };
+            
+            feedbacks.push(feedback);
+            
+            document.getElementById('feedbackSuccess').classList.remove('hidden');
+            
+            document.getElementById('feedbackForm').reset();
+            document.getElementById('studentName').value = currentStudentName;
+            document.getElementById('ratingValue').textContent = '5';
+            document.getElementById('categoryGroup').style.display = 'none';
+            
+            updateMyFeedbacks();
+            
+            setTimeout(() => {
+                document.getElementById('feedbackSuccess').classList.add('hidden');
+            }, 3000);
+        }
+        
+        // Update student's feedbacks
+        function updateMyFeedbacks() {
+            const myList = document.getElementById('myFeedbackList');
+            const myFeedbacks = feedbacks.filter(f => f.studentId === currentStudentId);
+            
+            if (myFeedbacks.length === 0) {
+                myList.innerHTML = '<p style="text-align: center; color: #626c71;">No feedbacks submitted yet.</p>';
+                return;
+            }
+            
+            myList.innerHTML = myFeedbacks.map(f => `
+                <div class="feedback-item">
+                    <div class="feedback-header">
+                        <div>
+                            <span class="feedback-type-badge">${f.type === 'classroom' ? '📚 Classroom' : '🎉 Event'}</span>
+                            <strong>${f.category}</strong>
+                        </div>
+                        <div>⭐ ${f.rating}/10</div>
+                    </div>
+                    <p>${f.text}</p>
+                    <div style="margin-top: 8px; font-size: 12px; color: #626c71;">
+                        ${f.timestamp}
+                        <span class="sentiment-badge sentiment-${f.sentiment}">
+                            ${f.sentiment === 'positive' ? '😊 Positive' : f.sentiment === 'negative' ? '😞 Negative' : '😐 Neutral'}
+                        </span>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        // Switch feedback view
+        function switchFeedbackView(view) {
+            currentFeedbackView = view;
+            
+            document.getElementById('classroomTab').classList.remove('active');
+            document.getElementById('eventTab').classList.remove('active');
+            
+            if (view === 'classroom') {
+                document.getElementById('classroomTab').classList.add('active');
+                document.getElementById('feedbackViewTitle').textContent = '📚 Classroom Feedback';
+            } else {
+                document.getElementById('eventTab').classList.add('active');
+                document.getElementById('feedbackViewTitle').textContent = '🎉 Event Feedback';
+            }
+            
+            updateDashboard();
+        }
+        
+        // Update admin dashboard
+        function updateDashboard() {
+            const classroomFeedbacks = feedbacks.filter(f => f.type === 'classroom');
+            const eventFeedbacks = feedbacks.filter(f => f.type === 'event');
+            
+            const classroomUnchecked = classroomFeedbacks.filter(f => !f.checked).length;
+            const classroomPositive = classroomFeedbacks.filter(f => f.sentiment === 'positive').length;
+            const classroomNegative = classroomFeedbacks.filter(f => f.sentiment === 'negative').length;
+            const classroomPositivePercent = classroomFeedbacks.length > 0 ? Math.round((classroomPositive / classroomFeedbacks.length) * 100) : 0;
+            const classroomNegativePercent = classroomFeedbacks.length > 0 ? Math.round((classroomNegative / classroomFeedbacks.length) * 100) : 0;
+            
+            const eventUnchecked = eventFeedbacks.filter(f => !f.checked).length;
+            const eventPositive = eventFeedbacks.filter(f => f.sentiment === 'positive').length;
+            const eventNegative = eventFeedbacks.filter(f => f.sentiment === 'negative').length;
+            const eventPositivePercent = eventFeedbacks.length > 0 ? Math.round((eventPositive / eventFeedbacks.length) * 100) : 0;
+            const eventNegativePercent = eventFeedbacks.length > 0 ? Math.round((eventNegative / eventFeedbacks.length) * 100) : 0;
+            
+            document.getElementById('classroomTotal').textContent = classroomFeedbacks.length;
+            document.getElementById('classroomUnchecked').textContent = classroomUnchecked;
+            document.getElementById('classroomPositive').textContent = classroomPositivePercent + '%';
+            document.getElementById('classroomNegative').textContent = classroomNegativePercent + '%';
+            
+            document.getElementById('eventTotal').textContent = eventFeedbacks.length;
+            document.getElementById('eventUnchecked').textContent = eventUnchecked;
+            document.getElementById('eventPositive').textContent = eventPositivePercent + '%';
+            document.getElementById('eventNegative').textContent = eventNegativePercent + '%';
+            
+            const displayFeedbacks = currentFeedbackView === 'classroom' ? classroomFeedbacks : eventFeedbacks;
+            
+            const feedbackList = document.getElementById('feedbackList');
+            
+            if (displayFeedbacks.length === 0) {
+                feedbackList.innerHTML = '<div style="padding: 32px; text-align: center; color: #626c71;">No ' + currentFeedbackView + ' feedback submitted yet.</div>';
+                return;
+            }
+            
+            feedbackList.innerHTML = displayFeedbacks.map(f => `
+                <div class="feedback-item">
+                    <div class="feedback-header">
+                        <div>
+                            <span class="feedback-type-badge">${f.type === 'classroom' ? '📚 Classroom' : '🎉 Event'}</span>
+                            <strong>${f.studentName}</strong> (${f.studentId})
+                        </div>
+                        <div>⭐ ${f.rating}/10</div>
+                    </div>
+                    <div><strong>${f.category}</strong></div>
+                    <p style="margin-top: 8px;">${f.text}</p>
+                    <div style="margin-top: 8px; font-size: 12px; color: #626c71;">
+                        📧 ${f.email} • 🕒 ${f.timestamp}
+                        <span class="sentiment-badge sentiment-${f.sentiment}">
+                            ${f.sentiment === 'positive' ? '😊 Positive' : f.sentiment === 'negative' ? '😞 Negative' : '😐 Neutral'}
+                        </span>
+                    </div>
+                    <div style="margin-top: 12px;">
+                        <button class="btn btn-secondary" onclick="toggleChecked(${f.id})" style="font-size: 12px; padding: 8px 16px;">
+                            ${f.checked ? '✓ Checked' : '☐ Mark as Checked'}
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        // Toggle feedback checked
+        function toggleChecked(feedbackId) {
+            const feedback = feedbacks.find(f => f.id === feedbackId);
+            if (feedback) {
+                feedback.checked = !feedback.checked;
+                updateDashboard();
+            }
+        }
+        
+        // Download CSV
+        function downloadCSV() {
+            if (feedbacks.length === 0) {
+                alert('No feedback to download');
+                return;
+            }
+            
+            const csv = [
+                ['ID', 'Student Name', 'Student ID', 'Email', 'Type', 'Category', 'Rating', 'Feedback', 'Sentiment', 'Timestamp', 'Checked'],
+                ...feedbacks.map(f => [
+                    f.id,
+                    f.studentName,
+                    f.studentId,
+                    f.email,
+                    f.type,
+                    f.category,
+                    f.rating,
+                    `"${f.text.replace(/"/g, '""')}"`,
+                    f.sentiment,
+                    f.timestamp,
+                    f.checked ? 'Yes' : 'No'
+                ])
+            ].map(row => row.join(',')).join('\n');
+            
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'college_feedback_report.csv';
+            a.click();
+            window.URL.revokeObjectURL(url);
+        }
+        
+        // Logout functions
+        function logoutStudent() {
+            currentStudentName = '';
+            currentStudentId = '';
+            showPage('loginPage');
+        }
+        
+        function logoutAdmin() {
+            showPage('loginPage');
+        }
+        
+        // Initialize - show login page
+        showPage('loginPage');
+    </script>
+
+</body>
+</html>
